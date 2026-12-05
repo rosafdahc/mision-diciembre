@@ -1,0 +1,433 @@
+<title>Misión Diciembre Babyuwu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: regalo íntimo con energía de videojuego
+   IDEA lobby táctico de shooter sobre el Malecón de Barranquilla; los días son teclas de piano
+   PICTURE el Malecón de noche lloviendo, con 24 estrellas que forman un corazón
+   COLOUR noche #0f1923, tinta #ece8e1, rojo #ff4655, dorado estrella #ffd36e
+   TYPE Teko (rótulos de juego) + Barlow
+   LAYOUT columna de teléfono: ficha de agente, escena, piano; las rondas en pantalla completa */
+:root{color-scheme:dark;--bg:#0f1923;--panel:#17232f;--line:#2b3a48;--ink:#ece8e1;--mute:#9aa6ad;--red:#ff4655;--gold:#ffd36e;--green:#3ee08f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{max-width:540px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hud{display:flex;align-items:center;gap:12px;padding-block:14px 10px}
+.badge{width:48px;height:48px;flex:none;background:var(--red);clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%);display:grid;place-items:center;font:600 22px/1 Teko,sans-serif;color:#fff;padding-top:8px}
+.who{flex:1}
+.who small{color:var(--mute);font-size:13px}
+.who b{display:block;font:600 34px/.9 Teko,sans-serif;letter-spacing:.02em}
+.stat{text-align:right;font:500 20px/1.1 Teko,sans-serif}
+.stat span{display:block;color:var(--gold);font-size:16px}
+.scene{position:relative;height:clamp(250px,46svh,430px);overflow:hidden;border-block:1px solid var(--line)}
+.scene>*{position:absolute;inset:0;width:100%;height:100%}
+.star-new{animation:pop 1.2s ease-out}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(2.2)}100%{transform:scale(1)}}
+.tip{color:var(--mute);font-size:14px;margin:12px 0 8px}
+.piano{position:relative;height:160px;margin-bottom:10px;user-select:none}
+.k{position:absolute;top:0;border:0;padding:0 0 8px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font:600 15px/1 Teko,sans-serif}
+.w{bottom:0;width:calc(100%/14 - 3px);background:linear-gradient(#f6f3ec,#d8d2c6);color:#26323d;border-radius:0 0 7px 7px}
+.b{height:58%;width:calc(100%/14*.64);background:linear-gradient(#2a3440,#0b0f14);color:#cfd6da;border-radius:0 0 5px 5px;z-index:2}
+.k.lock{filter:brightness(.55)}
+.k.lock::before{content:"";width:8px;height:7px;border:2px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0;margin-bottom:1px}
+.k.lock::after{content:"";width:12px;height:9px;background:currentColor;border-radius:2px;margin-bottom:5px;order:-1}
+.k.open{box-shadow:inset 0 -5px 0 var(--red)}
+.k.today{animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:inset 0 -5px 0 var(--red),0 0 18px var(--red)}}
+.k.done{box-shadow:inset 0 -5px 0 var(--gold)}
+.k.done::after{content:"★";color:var(--gold);font-size:14px;margin-top:2px}
+.k:active{transform:translateY(2px)}
+.note{color:var(--mute);font-size:13px;margin:0 0 18px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--panel);border-left:4px solid var(--red);padding:10px 16px;z-index:60;font:500 22px/1.1 Teko,sans-serif;text-align:center;width:max-content;max-width:90vw}
+#toast small{display:block;font:13px Barlow,sans-serif;color:var(--mute)}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(10,17,24,.97);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.scr{max-width:540px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-block:18px 24px;position:relative}
+.x{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:12px;background:none;border:0;font-size:28px;line-height:1;color:var(--mute);width:44px;height:44px}
+.kick{color:var(--red);font:600 20px/1 Teko,sans-serif;margin:0}
+h2{font:600 clamp(38px,11vw,56px)/.95 Teko,sans-serif;margin:4px 0 10px}
+.btn{background:var(--red);color:#fff;border:0;min-height:52px;padding:8px 22px;font:600 24px/1 Teko,sans-serif;clip-path:polygon(0 0,100% 0,100% 68%,94% 100%,0 100%);width:100%;margin-top:12px}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);min-height:48px;width:100%;margin-top:10px;font:500 21px/1 Teko,sans-serif}
+.spike{width:150px;margin:18px auto}
+.hold{position:relative;overflow:hidden;background:var(--panel);border:2px solid var(--red);min-height:72px;width:100%;font:600 26px/1 Teko,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin-top:auto}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);opacity:.55}
+.hold span{position:relative}
+.vs{flex:1;display:grid;align-content:center;text-align:center;gap:6px}
+.vs b{font:600 clamp(48px,16vw,84px)/.9 Teko,sans-serif}
+.vs em{font:500 26px Teko,sans-serif;color:var(--red);font-style:normal}
+.fight{font:600 clamp(80px,26vw,140px)/1 Teko,sans-serif;color:var(--red);animation:pop .5s}
+.ghud{display:flex;justify-content:space-between;font:600 26px/1 Teko,sans-serif;padding-right:48px}
+.stage{position:relative;height:min(60svh,480px);margin-top:10px;background:linear-gradient(#141f3a,#0f1923);border:1px solid var(--line);overflow:hidden;touch-action:manipulation;user-select:none}
+.ginfo{color:var(--mute);font-size:15px;margin:10px 0 0}
+.tgt{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;background:none;padding:0;animation:pop .25s}
+.feed{position:absolute;right:8px;top:8px;font:500 17px/1.25 Teko,sans-serif;text-align:right;pointer-events:none}
+.feed div{background:rgba(15,25,35,.75);border-right:3px solid var(--red);padding:2px 8px;margin-bottom:3px}
+.hs{position:absolute;left:50%;top:40%;transform:translateX(-50%);font:600 44px/1 Teko,sans-serif;color:var(--gold);pointer-events:none;animation:pop .4s}
+.volt{text-align:center;font:600 84px/1 Teko,sans-serif;margin-top:22px;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:18px;margin:8px 18px;background:linear-gradient(90deg,var(--red),#7a2530 40%,var(--green) 46% 54%,#7a2530 60%,var(--red))}
+.meter i{position:absolute;top:-6px;bottom:-6px;width:4px;background:#fff;margin-left:-2px}
+.prog{height:8px;margin:14px 18px 0;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--green)}
+.duty{display:block;width:calc(100% - 36px);margin:26px 18px 6px;accent-color:var(--red);height:44px}
+.lbl{text-align:center;color:var(--mute);font-size:14px}
+.goal{position:absolute;left:8%;right:8%;top:12%;height:42%;border:6px solid #fff;border-bottom:0;background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(255,255,255,.18) 13px 14px),repeating-linear-gradient(90deg,transparent 0 13px,rgba(255,255,255,.18) 13px 14px)}
+.pitch{position:absolute;inset:54% 0 0;background:repeating-linear-gradient(90deg,#1f6b3a 0 40px,#237a42 40px 80px)}
+.keeper{position:absolute;bottom:0;width:22%;height:70%;margin-left:-11%;transition:left .25s}
+.zone{position:absolute;top:0;bottom:0;width:33.33%;background:none;border:0}
+.zone:active{background:rgba(255,70,85,.15)}
+.ball{position:absolute;left:50%;top:84%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#bbb);transition:left .35s ease-out,top .35s ease-out,transform .35s}
+.say{position:absolute;left:0;right:0;top:62%;text-align:center;font:600 46px/1 Teko,sans-serif;pointer-events:none}
+.keys5{position:absolute;inset:auto 12px 12px;height:62%;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.keys5 button{border:0;border-radius:0 0 10px 10px;background:linear-gradient(#f6f3ec,#d8d2c6);transition:background .1s}
+.keys5 button.on{background:var(--red)}
+.simsay{position:absolute;top:14%;left:0;right:0;text-align:center;font:600 38px/1 Teko,sans-serif}
+.banner{flex:1;display:grid;align-content:center;text-align:center}
+.banner b{font:600 clamp(70px,22vw,120px)/.9 Teko,sans-serif;color:var(--gold);animation:pop .5s}
+.reto{background:var(--panel);border-left:4px solid var(--red);padding:14px 16px;margin:6px 0 18px}
+.reto b{font:600 22px/1 Teko,sans-serif;color:var(--red)}
+.reto p{margin:6px 0 0;font-size:17px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.pol{background:#f4f1ea;padding:8px 8px 30px;color:#556;transform:rotate(-2.5deg);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.pol+.pol{transform:rotate(2deg)}
+.pol div{aspect-ratio:1;background:linear-gradient(135deg,#c9d4dc,#e9e2d4);display:grid;place-items:center;font-size:14px}
+.msg{font-size:18px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="app">
+  <header class="hud g">
+    <div class="badge">B</div>
+    <div class="who"><small>Agente · Ingeniero de potencia · Quilla</small><b>BABYUWU</b></div>
+    <div class="stat" id="stat"></div>
+  </header>
+  <div class="scene" id="scene"><svg id="sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"></svg><canvas id="rain"></canvas></div>
+  <div class="g">
+    <p class="tip" id="tip">Toca la tecla del día. Cada misión cumplida enciende una estrella y le quita fuerza a la lluvia.</p>
+    <div class="piano" id="piano"></div>
+    <p class="note">Muestra: por ahora solo los días 1 a 4 tienen juego. Las fotos y el mensaje son de ejemplo.</p>
+  </div>
+</div>
+<div id="ov" hidden></div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const Y = 2026, M = 11, KEY = 'babyuwu-adviento';
+const DAYS = {
+  1: {tag: 'Malecón', rival: 'La Noche', game: 'aim', win: 'ACE', title: 'Estrellas sobre el Malecón',
+      reto: 'Esta noche sal a mirar el cielo, mándame una foto y dime cuál estrella sería yo.'},
+  2: {tag: 'Frenetic', rival: 'La Spike', game: 'spike', win: 'DESACTIVADA', title: 'La spike es un convertidor',
+      reto: 'Explícame en un audio de un minuto en qué trabajaste hoy, como si yo fuera tu jefa. Yo prometo hacer preguntas de ingeniera.'},
+  3: {tag: 'Metropolitano', rival: 'El Portero', game: 'pen', win: 'GOLAZO', title: 'Penaltis en el Metro',
+      reto: 'Arma tu once ideal del Junior de todos los tiempos y ponme a mí en alguna posición. Tienes que justificarla.'},
+  4: {tag: 'Salsa', rival: 'El Montuno', game: 'simon', win: 'KO', title: 'Piano de salsa',
+      reto: 'Grábame un video tocando 30 segundos de lo que quieras en el piano. Si es salsa, punto extra.'}
+};
+const RANKS = ['Hierro','Hierro','Hierro','Bronce','Bronce','Bronce','Plata','Plata','Plata','Oro','Oro','Oro','Platino','Platino','Platino','Diamante','Diamante','Diamante','Ascendente','Ascendente','Ascendente','Inmortal','Inmortal','Inmortal','Leyenda de Quilla'];
+const $ = s => document.querySelector(s);
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {} };
+const isOpen = d => Date.now() >= new Date(Y, M, d).getTime();
+const pad = n => String(n).padStart(2, '0');
+
+/* ---------- sonido ---------- */
+let ac;
+const A = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} return ac; };
+function tone(f, dur = .25, type = 'sine', vol = .2, when = 0) {
+  const a = A(); if (!a) return;
+  const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+}
+const note = (semi, when = 0) => { const f = 261.63 * 2 ** (semi / 12); tone(f, 1.1, 'triangle', .2, when); tone(f * 2, .5, 'sine', .05, when); };
+const bell = () => { for (let i = 0; i < 3; i++) { tone(1180, .9, 'sine', .16, i * .3); tone(1730, .6, 'sine', .07, i * .3); } };
+const beep = () => tone(1900, .07, 'square', .05);
+const hitS = () => { tone(1500, .06, 'square', .05); tone(620, .12, 'triangle', .1); };
+const denied = () => { tone(155, .35, 'sawtooth', .06); tone(165, .35, 'sawtooth', .06); };
+const winS = () => [0, 4, 7, 12, 16].forEach((s, i) => note(s + 12, i * .09));
+
+/* ---------- escena: Malecón, Ventana al Mundo y corazón de estrellas ---------- */
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const HEART = [...Array(24)].map((_, k) => {
+  const t = Math.PI * 2 * k / 24, s = 4.6;
+  return [200 + 16 * Math.sin(t) ** 3 * s, 100 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s];
+});
+function sceneBase() {
+  let bg = '';
+  for (let i = 0; i < 70; i++) bg += `<circle cx="${rnd() * 400}" cy="${rnd() * 190}" r="${rnd() * .9 + .2}" fill="#fff" opacity="${rnd() * .5 + .15}"/>`;
+  let city = '';
+  for (let x = -10; x < 410; x += 14 + rnd() * 12) {
+    const h = 14 + rnd() * 34, w = 12 + rnd() * 12;
+    city += `<rect x="${x}" y="${232 - h}" width="${w}" height="${h}" fill="#1a2738"/>`;
+    for (let j = 0; j < 4; j++) if (rnd() > .5) city += `<rect x="${x + 3 + rnd() * (w - 6)}" y="${236 - h + rnd() * (h - 8)}" width="2" height="2" fill="#ffd9a0" opacity=".7"/>`;
+  }
+  let lamps = '', refl = '';
+  for (let x = 20; x < 400; x += 46) {
+    lamps += `<line x1="${x}" y1="246" x2="${x}" y2="226" stroke="#3a4655" stroke-width="1.5"/><circle cx="${x}" cy="225" r="7" fill="url(#lg)"/><circle cx="${x}" cy="225" r="1.8" fill="#ffe2a8"/>`;
+    refl += `<rect x="${x - 1.5}" y="256" width="3" height="${18 + rnd() * 20}" fill="#ffcf7a" opacity=".22"/>`;
+  }
+  const palm = (x, h) => `<path d="M${x} 247 q4 ${-h / 2} -2 ${-h}" stroke="#0b1119" stroke-width="3" fill="none"/>` +
+    [-60, -25, 15, 50, 160, 200].map(a => `<path d="M${x - 2} ${247 - h} q${Math.cos(a * Math.PI / 180) * 10} -9 ${Math.cos(a * Math.PI / 180) * 20} ${Math.sin(a * Math.PI / 180) * 8 + 4}" stroke="#0b1119" stroke-width="2.5" fill="none"/>`).join('');
+  $('#sky').innerHTML = `<defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1330"/><stop offset=".75" stop-color="#2a1f4a"/><stop offset="1" stop-color="#4a2a50"/></linearGradient>
+    <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2c3f"/><stop offset="1" stop-color="#0a121b"/></linearGradient>
+    <radialGradient id="lg"><stop offset="0" stop-color="#ffd38a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sg"><stop offset="0" stop-color="#ffd36e" stop-opacity=".9"/><stop offset="1" stop-color="#ffd36e" stop-opacity="0"/></radialGradient>
+    <pattern id="tri" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e23b4b"/><path d="M0 10L5 0L10 10Z" fill="#f2b632"/><path d="M0 0L5 10L0 10Z" fill="#2aa36b"/><path d="M10 0L5 10L10 10Z" fill="#2e7fd1"/></pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#sk)"/>${bg}<g id="stars"></g>
+  ${city}
+  <path d="M296 247 L309 120 L325 120 L338 247 Z M306 236 L313 150 L321 150 L328 236 Z" fill="url(#tri)" fill-rule="evenodd" opacity=".9"/>
+  <path d="M296 247 L309 120 L325 120 L338 247 Z M306 236 L313 150 L321 150 L328 236 Z" fill="none" stroke="#0b1119" stroke-width="1"/>
+  <rect x="0" y="246" width="400" height="8" fill="#26303c"/><line x1="0" y1="243" x2="400" y2="243" stroke="#3d4a5a" stroke-width="1"/>
+  ${lamps}${palm(60, 46)}${palm(250, 40)}${palm(372, 50)}
+  <g fill="#0b1119"><circle cx="150" cy="236" r="3.4"/><path d="M146 246 q4 -10 8 0Z"/><circle cx="159" cy="237" r="3"/><path d="M155.5 246 q3.5 -9 7 0Z"/></g>
+  <path d="M154.5 228 c-1.5 -2 -4 -.5 -2 1.5 l2 2 l2 -2 c2 -2 -.5 -3.5 -2 -1.5Z" fill="var(--red)"/>
+  <rect x="0" y="254" width="400" height="46" fill="url(#rv)"/>${refl}`;
+}
+function renderStars(fresh) {
+  let lines = '', pts = '';
+  HEART.forEach(([x, y], i) => {
+    const d = i + 1, j = (i + 1) % 24;
+    if (done.has(d) && done.has(j + 1)) lines += `<line x1="${x}" y1="${y}" x2="${HEART[j][0]}" y2="${HEART[j][1]}" stroke="#ffd36e" stroke-width=".8" opacity=".55"/>`;
+    pts += done.has(d)
+      ? `<g transform="translate(${x} ${y})"><g class="${d === fresh ? 'star-new' : ''}"><circle r="9" fill="url(#sg)"/><path d="M0 -4.5L1.2 -1.2L4.5 0L1.2 1.2L0 4.5L-1.2 1.2L-4.5 0L-1.2 -1.2Z" fill="#fff6d8"/></g></g>`
+      : `<circle cx="${x}" cy="${y}" r="1.5" fill="#8d97b3" opacity=".6"/>`;
+  });
+  $('#stars').innerHTML = lines + pts;
+}
+
+/* ---------- lluvia ---------- */
+const cv = $('#rain'), cx = cv.getContext('2d');
+let drops = [];
+function sizeRain() { cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; }
+const rainRO = new ResizeObserver(sizeRain); rainRO.observe(cv);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rain() {
+  const n = Math.round(160 * (1 - done.size / 24));
+  while (drops.length < n) drops.push({x: Math.random(), y: Math.random(), v: .6 + Math.random() * .6});
+  drops.length = n;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.strokeStyle = 'rgba(170,200,255,.35)'; cx.lineWidth = devicePixelRatio;
+  cx.beginPath();
+  for (const d of drops) {
+    if (!still) { d.y += .012 * d.v; d.x -= .002 * d.v; if (d.y > 1) { d.y = -.05; d.x = Math.random() * 1.1; } }
+    const X = d.x * cv.width, Yp = d.y * cv.height;
+    cx.moveTo(X, Yp); cx.lineTo(X - 3 * devicePixelRatio, Yp + 14 * devicePixelRatio);
+  }
+  cx.stroke();
+  if (!still) requestAnimationFrame(rain);
+}
+
+/* ---------- piano de 24 días ---------- */
+const WHITE = {0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6}, BLACK = {1: 0, 3: 1, 6: 3, 8: 4, 10: 5};
+function renderLobby(fresh) {
+  const open = [...Array(24)].filter((_, i) => isOpen(i + 1)).length;
+  const today = [...Array(24)].map((_, i) => i + 1).filter(d => isOpen(d) && !done.has(d))[0];
+  $('#stat').innerHTML = `Ronda ${pad(open)}/24<span>${RANKS[done.size]} · ${done.size}★</span>`;
+  $('#piano').innerHTML = [...Array(24)].map((_, i) => {
+    const d = i + 1, o = Math.floor(i / 12), n = i % 12, w = n in WHITE;
+    const left = w ? (o * 7 + WHITE[n]) * 100 / 14 : (o * 7 + BLACK[n] + 1) * 100 / 14 - 100 / 14 * .32;
+    const st = done.has(d) ? 'done' : isOpen(d) ? 'open' + (d === today ? ' today' : '') : 'lock';
+    return `<button class="k ${w ? 'w' : 'b'} ${st}" style="left:${left}%" data-d="${d}" aria-label="Día ${d}">${d}</button>`;
+  }).join('');
+  renderStars(fresh);
+}
+$('#piano').addEventListener('pointerdown', e => {
+  const k = e.target.closest('.k'); if (!k) return;
+  const d = +k.dataset.d;
+  if (!isOpen(d)) { denied(); return locked(d); }
+  note(d - 1);
+  setTimeout(() => start(d), 180);
+});
+
+/* ---------- días bloqueados ---------- */
+let toastT, toastI;
+function locked(d) {
+  const t = $('#toast'); clearInterval(toastI); clearTimeout(toastT);
+  const tick = () => {
+    const ms = new Date(Y, M, d) - Date.now(), s = Math.max(0, ms / 1000 | 0);
+    t.innerHTML = `Día ${d} bloqueado<small>Se abre en ${s / 86400 | 0} d ${pad(s % 86400 / 3600 | 0)}:${pad(s % 3600 / 60 | 0)}:${pad(s % 60)}</small>`;
+  };
+  tick(); t.hidden = false; toastI = setInterval(tick, 1000);
+  toastT = setTimeout(() => { t.hidden = true; clearInterval(toastI); }, 3500);
+}
+
+/* ---------- flujo de ronda ---------- */
+const ov = $('#ov');
+let timers = [], rafs = [];
+const later = (f, ms) => timers.push(setTimeout(f, ms));
+const every = (f, ms) => timers.push(setInterval(f, ms));
+const clearAll = () => { timers.forEach(t => { clearTimeout(t); clearInterval(t); }); rafs.forEach(cancelAnimationFrame); timers = []; rafs = []; };
+const close = () => { clearAll(); ov.hidden = true; ov.innerHTML = ''; };
+function show(html) {
+  clearAll();
+  ov.innerHTML = `<div class="scr g"><button class="x" aria-label="Cerrar">×</button>${html}</div>`;
+  ov.hidden = false; ov.scrollTop = 0;
+  ov.querySelector('.x').onclick = close;
+}
+function start(d) {
+  const D = DAYS[d];
+  if (!D) return show(`<p class="kick">Día ${pad(d)}</p><h2>Misión en preparación</h2><p>Esta ronda todavía no está lista en la muestra.</p>`);
+  if (done.has(d)) return mission(d);
+  defuse(d);
+}
+function defuse(d) {
+  show(`<p class="kick">Ronda ${pad(d)} · ${DAYS[d].tag}</p><h2>Desactiva la spike</h2>
+    <svg class="spike" viewBox="0 0 100 100"><path d="M30 20h40l14 24v36H16V44Z" fill="#2b3a48" stroke="#ece8e1" stroke-width="2"/><rect x="34" y="40" width="32" height="18" fill="#0f1923"/><circle id="led" cx="50" cy="72" r="5" fill="#ff4655"/><path d="M40 20l4 -10h12l4 10" fill="none" stroke="#ece8e1" stroke-width="2"/></svg>
+    <p class="lbl">Mantén presionado sin soltar hasta llenar la barra.</p>
+    <button class="hold" id="hold"><i id="hp"></i><span>Mantener para desactivar</span></button>`);
+  const hold = $('#hold'), hp = $('#hp'), led = $('#led');
+  let t0 = 0, nextBeep = 0, on = false;
+  const T = 2200;
+  const loop = now => {
+    if (!on) return;
+    const p = Math.min(1, (now - t0) / T);
+    hp.style.width = p * 100 + '%';
+    if (now >= nextBeep) { beep(); led.style.opacity = led.style.opacity === '.2' ? '1' : '.2'; nextBeep = now + 380 * (1 - p) + 70; }
+    if (p >= 1) { on = false; hold.querySelector('span').textContent = 'Spike desactivada'; tone(880, .4, 'sine', .15); return later(() => intro(d), 500); }
+    rafs.push(requestAnimationFrame(loop));
+  };
+  hold.oncontextmenu = e => e.preventDefault();
+  hold.onpointerdown = e => { e.preventDefault(); A(); on = true; t0 = performance.now(); nextBeep = 0; rafs.push(requestAnimationFrame(loop)); };
+  const stop = () => { if (on) { on = false; hp.style.width = 0; } };
+  hold.onpointerup = stop; hold.onpointerleave = stop; hold.onpointercancel = stop;
+}
+function intro(d) {
+  show(`<div class="vs" id="vs"><em>Ronda ${pad(d)}</em><b>BABYUWU</b><em>contra</em><b>${DAYS[d].rival}</b></div>`);
+  bell();
+  later(() => { $('#vs').innerHTML = `<div class="fight">¡PELEA!</div>`; }, 1500);
+  later(() => play(d), 2300);
+}
+function play(d) {
+  show(`<div class="ghud"><span id="gl"></span><span id="gr"></span></div><div class="stage" id="stage"></div><p class="ginfo" id="gi"></p>`);
+  let over = false;
+  const end = win => { if (over) return; over = true; clearAll(); later(() => win ? victory(d) : defeat(d), 400); };
+  GAMES[DAYS[d].game]($('#stage'), v => $('#gl').textContent = v, v => $('#gr').textContent = v, v => $('#gi').textContent = v, end);
+}
+function victory(d) {
+  show(`<div class="banner"><b>${DAYS[d].win}</b><p class="kick">Ronda ganada</p></div>`);
+  winS(); later(() => mission(d), 1700);
+}
+function defeat(d) {
+  show(`<div class="banner"><p class="kick">Ronda perdida</p><h2>${DAYS[d].rival} ganó esta</h2><p>Nadie llega a Radiante sin perder unas cuantas.</p><button class="btn" id="re">Revancha</button><button class="ghost" id="bk">Volver al Malecón</button></div>`);
+  $('#re').onclick = () => intro(d); $('#bk').onclick = close;
+}
+function mission(d) {
+  const D = DAYS[d], had = done.has(d);
+  show(`<p class="kick">Misión ${pad(d)} · ${D.tag}</p><h2>${D.title}</h2>
+    <div class="reto"><b>Tu reto de hoy</b><p>${D.reto}</p></div>
+    <div class="photos"><div class="pol"><div>Foto 1</div></div><div class="pol"><div>Foto 2</div></div></div>
+    <div class="msg"><p>Aquí irá tu mensaje de este día para él.</p></div>
+    <button class="btn" id="ok">${had ? 'Volver al Malecón' : 'Misión cumplida'}</button><button class="ghost" id="again">Jugar la ronda otra vez</button>`);
+  $('#ok').onclick = () => { const fresh = !had && d; done.add(d); save(); close(); renderLobby(fresh); if (fresh) winS(); };
+  $('#again').onclick = () => intro(d);
+}
+
+/* ---------- minijuegos ---------- */
+const GAMES = {
+  aim(st, L, R, I, end) {
+    let hits = 0, left = 30;
+    I('Toca 15 estrellas antes de que se acabe el tiempo.');
+    L('0/15'); R('0:30');
+    st.innerHTML = '<div class="feed" id="feed"></div>';
+    const feed = st.querySelector('#feed');
+    const spawn = () => {
+      const b = document.createElement('button');
+      b.className = 'tgt'; b.setAttribute('aria-label', 'Estrella');
+      b.style.left = 10 + Math.random() * 80 + '%'; b.style.top = 12 + Math.random() * 76 + '%';
+      b.innerHTML = '<svg viewBox="-10 -10 20 20" width="56" height="56"><circle r="9" fill="url(#sg)"/><path d="M0 -6L1.6 -1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6 -1.6Z" fill="#ffd36e"/></svg>';
+      b.onpointerdown = e => {
+        e.stopPropagation(); hitS(); b.remove(); hits++; L(hits + '/15');
+        feed.insertAdjacentHTML('afterbegin', `<div>BABYUWU ✛ estrella ${hits}</div>`);
+        while (feed.children.length > 3) feed.lastChild.remove();
+        if (hits % 5 === 0) { const h = document.createElement('div'); h.className = 'hs'; h.textContent = '¡HEADSHOT!'; st.append(h); setTimeout(() => h.remove(), 600); }
+        if (hits >= 15) end(true);
+      };
+      st.append(b); setTimeout(() => b.remove(), 1350);
+    };
+    spawn(); every(spawn, 620);
+    every(() => { left--; R('0:' + pad(left)); if (left <= 0) end(false); }, 1000);
+  },
+  spike(st, L, R, I, end) {
+    I('Mueve el ciclo de trabajo D para mantener la spike en 0 V durante 3 segundos.');
+    st.innerHTML = `<div class="volt" id="v">0.0 V</div><div class="meter"><i id="nd"></i></div><div class="prog"><i id="pg"></i></div>
+      <input class="duty" id="duty" type="range" min="0" max="100" value="50" aria-label="Ciclo de trabajo"><p class="lbl">Ciclo de trabajo D</p>`;
+    const v = st.querySelector('#v'), nd = st.querySelector('#nd'), pg = st.querySelector('#pg'), duty = st.querySelector('#duty');
+    let held = 0, last = performance.now(), t0 = last, nextB = 0;
+    const loop = now => {
+      const dt = (now - last) / 1000, t = (now - t0) / 1000; last = now;
+      const V = 5.5 * Math.sin(t * .9) + 3 * Math.sin(t * 2.3 + 1) + (duty.value - 50) / 50 * 9;
+      const ok = Math.abs(V) < .8;
+      if (ok) held += dt;
+      v.textContent = V.toFixed(1) + ' V'; v.style.color = ok ? 'var(--green)' : 'var(--ink)';
+      nd.style.left = Math.max(0, Math.min(100, 50 + V / 12 * 50)) + '%';
+      pg.style.width = Math.min(100, held / 3 * 100) + '%';
+      L(D(duty.value)); R('0:' + pad(Math.max(0, 25 - t | 0)));
+      if (ok && now > nextB) { beep(); nextB = now + 250; }
+      if (held >= 3) return end(true);
+      if (t >= 25) return end(false);
+      rafs.push(requestAnimationFrame(loop));
+    };
+    const D = x => 'D = ' + (x / 100).toFixed(2);
+    rafs.push(requestAnimationFrame(loop));
+  },
+  pen(st, L, R, I, end) {
+    I('Mira al portero y patea al lado contrario. Necesitas 2 goles de 3.');
+    st.innerHTML = `<div class="pitch"></div><div class="goal" id="gl"><svg class="keeper" id="kp" viewBox="0 0 40 60" style="left:50%"><circle cx="20" cy="9" r="7" fill="#c98b5e"/><rect x="8" y="17" width="24" height="24" rx="4" fill="#1fa34a"/><rect x="0" y="17" width="9" height="6" rx="3" fill="#1fa34a"/><rect x="31" y="17" width="9" height="6" rx="3" fill="#1fa34a"/><rect x="10" y="41" width="8" height="19" fill="#111"/><rect x="22" y="41" width="8" height="19" fill="#111"/></svg>
+      <button class="zone" style="left:0" data-z="0" aria-label="Izquierda"></button><button class="zone" style="left:33.33%" data-z="1" aria-label="Centro"></button><button class="zone" style="left:66.66%" data-z="2" aria-label="Derecha"></button></div>
+      <div class="ball" id="ball"></div><div class="say" id="say"></div>`;
+    const kp = st.querySelector('#kp'), ball = st.querySelector('#ball'), say = st.querySelector('#say');
+    let shots = 0, goals = 0, busy = false, sp = 1.6, t0 = performance.now(), kx = 50;
+    L('Goles 0'); R('Tiro 1/3');
+    const sway = now => { if (!busy) { kx = 50 + 36 * Math.sin((now - t0) / 1000 * sp); kp.style.transition = 'none'; kp.style.left = kx + '%'; } rafs.push(requestAnimationFrame(sway)); };
+    rafs.push(requestAnimationFrame(sway));
+    st.querySelectorAll('.zone').forEach(z => z.onpointerdown = () => {
+      if (busy) return; busy = true;
+      const zi = +z.dataset.z, kz = kx < 36 ? 0 : kx > 64 ? 2 : 1, cxs = [25, 50, 75];
+      kp.style.transition = ''; kp.style.left = cxs[kz] + '%';
+      ball.style.left = 8 + cxs[zi] * .84 + '%'; ball.style.top = '28%'; ball.style.transform = 'scale(.6)';
+      tone(200, .15, 'triangle', .2);
+      const gol = zi !== kz; if (gol) goals++; shots++;
+      later(() => { say.textContent = gol ? '¡GOOOL!' : '¡ATAJADA!'; say.style.color = gol ? 'var(--gold)' : 'var(--red)'; gol ? winS() : denied(); L('Goles ' + goals); }, 380);
+      later(() => {
+        say.textContent = ''; ball.style.transition = 'none'; ball.style.left = '50%'; ball.style.top = '84%'; ball.style.transform = '';
+        ball.offsetWidth; ball.style.transition = '';
+        if (goals >= 2) return end(true);
+        if (shots >= 3 || goals + (3 - shots) < 2) return end(false);
+        R(`Tiro ${shots + 1}/3`); sp += .5; busy = false;
+      }, 1400);
+    });
+  },
+  simon(st, L, R, I, end) {
+    const NOTES = [0, 2, 4, 7, 9];
+    let lives = 3, len = 3, seq = [], pos = 0, listen = false;
+    I('Escucha la melodía y repítela. Primero 3 notas, luego 4.');
+    st.innerHTML = `<div class="simsay" id="ss"></div><div class="keys5">${NOTES.map((_, i) => `<button data-i="${i}" aria-label="Nota ${i + 1}"></button>`).join('')}</div>`;
+    const ss = st.querySelector('#ss'), ks = [...st.querySelectorAll('.keys5 button')];
+    const flash = i => { ks[i].classList.add('on'); note(NOTES[i] + 12); setTimeout(() => ks[i].classList.remove('on'), 300); };
+    const hearts = () => R('♥'.repeat(lives));
+    const playSeq = () => {
+      listen = false; pos = 0; ss.textContent = 'Escucha…'; L(`${len} notas`); hearts();
+      seq.forEach((n, j) => later(() => flash(n), 700 + j * 560));
+      later(() => { listen = true; ss.textContent = 'Tu turno'; }, 700 + seq.length * 560);
+    };
+    const fresh = () => { seq = [...Array(len)].map(() => Math.random() * 5 | 0); playSeq(); };
+    ks.forEach(k => k.onpointerdown = () => {
+      if (!listen) return;
+      const i = +k.dataset.i; flash(i);
+      if (i !== seq[pos]) { lives--; hearts(); denied(); if (!lives) return end(false); ss.textContent = 'Casi. Otra vez'; listen = false; return later(playSeq, 900); }
+      if (++pos === seq.length) { listen = false; ss.textContent = '¡Eso!'; if (len === 4) return end(true); len = 4; later(fresh, 900); }
+    });
+    fresh();
+  }
+};
+
+sceneBase(); renderLobby(); rain();
+}
+</script>
