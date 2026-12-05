@@ -14,7 +14,7 @@ Juego calendario de adviento para Jorge ("BABYUWU <3"), hecho por Rosa. Un solo 
 
 Copia privada en línea: https://claude.ai/artifact/SeVw6Q7GVWGrviNAvYQJJh
 GitHub (PÚBLICO desde el 2026-12-05, Rosa lo pidió): https://github.com/rosafdahc/mision-diciembre
-Link para Jorge (GitHub Pages): https://rosafdahc.github.io/mision-diciembre/ — cada push a main lo actualiza en 1-2 min.
+Link para Jorge (GitHub Pages): https://rosafdahc.github.io/mision-diciembre/ — subir SIEMPRE con `sh herramientas/publicar.sh "mensaje"`: cambia `VERSION` y hace commit + push; la página compara su VERSION con la de GitHub y se recarga sola si hay una más nueva (evita la caché de 10 min).
 Las fotos (fotos/) ya se suben. Solo se pueden abrir los días que ya existen en DAYS (función `listo`); los demás suenan a error.
 
 ## Qué ya está hecho

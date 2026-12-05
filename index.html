@@ -266,7 +266,7 @@ button,[role=button],a,#title,#intro,.couple,.pair.on,#pose,#moneda,#estrella,#r
 {
 const Y = 2026, M = 11, KEY = 'babyuwu-v2';
 // shortcut: el bloqueo usa la fecha del PC; se cambia por cifrado con candado de tiempo antes de entregarlo
-const VERSION = '2026-12-05 01:39:46';   // herramientas/publicar.sh la cambia en cada subida
+const VERSION = '2026-12-05 01:40:02';   // herramientas/publicar.sh la cambia en cada subida
 // GitHub deja que el navegador guarde la página 10 min: si en GitHub ya hay una versión más nueva, recarga sola
 (async () => { try {
   const t = await (await fetch(location.pathname, {cache: 'no-store'})).text(), v = (t.match(/const VERSION = '([^']+)'/) || [])[1];
