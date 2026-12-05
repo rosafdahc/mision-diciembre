@@ -150,7 +150,8 @@ img.px{display:block}
 .item:disabled{opacity:.4;cursor:default}
 .win img{height:clamp(160px,30vh,260px);width:auto;margin:0 auto}
 .big{font:700 clamp(64px,10vw,120px)/1 Silkscreen,sans-serif;color:var(--gold);text-shadow:5px 5px 0 var(--red)}
-.mission{width:min(900px,100%);text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.mission{width:min(1240px,100%);text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:16px 28px;align-items:start}
+.mission .h{font-size:clamp(26px,2.8vw,42px)}
 .mission .full{grid-column:1/-1}
 .reto{padding:16px 18px}
 .reto b{font:700 24px/1 Silkscreen,sans-serif;color:var(--red)}
@@ -158,15 +159,58 @@ img.px{display:block}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .pol{background:#f4f1ea;padding:8px 8px 26px;color:#556;transform:rotate(-2.5deg)}
 .pol+.pol{transform:rotate(2deg)}
-.pol div{aspect-ratio:1;background:#c9d4dc;display:grid;place-items:center;font-size:20px}
+.pol>div:not(.lockc){aspect-ratio:1;background:#c9d4dc;display:grid;place-items:center;font-size:20px}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .letter{padding:18px 22px;white-space:pre-wrap;min-height:150px}
 .letter .who{color:var(--gold);display:block;margin-bottom:6px}
+/* candados del final del día: fotos con clics y mensaje con teclas */
+.pol{position:relative;box-shadow:0 14px 30px #000a}
+.pol::before{content:'';position:absolute;top:-13px;left:50%;width:96px;height:26px;background:#ffd36ecc;transform:translateX(-50%) rotate(-5deg);box-shadow:0 2px 4px #0005;z-index:2}
+.pol+.pol::before{background:#ff8fb0cc;transform:translateX(-50%) rotate(4deg)}
+.pol .lockc{aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#2e3a8a,#0b0f2a 75%);color:#ffd36e;display:grid;place-items:center;align-content:center;gap:6px;cursor:pointer;user-select:none;position:relative;overflow:hidden;font-size:15px}
+.pol .lockc .q{font:700 78px/1 Silkscreen,sans-serif;text-shadow:0 0 18px #ffd36e,0 0 4px #fff;animation:latido 1.3s ease-in-out infinite}
+.pol .lockc small{color:#fff;font-size:18px;text-shadow:0 2px 6px #000}
+.pol .lockc i{position:absolute;width:3px;height:3px;background:#fff;animation:blink 1.6s steps(2) infinite}
+@keyframes latido{50%{transform:scale(1.18)}}
+.pista{margin:8px 4px 0;text-align:center}
+.verp{font:700 13px Silkscreen,sans-serif;color:#2a2350;background:none;padding:6px 12px;border:2px solid currentColor}
+.verp:hover{color:#ff4d7d}
+.letter .verp{color:#ffd36e}
+.pov{position:absolute;inset:0;z-index:4;background:#0b0f2a;box-shadow:inset 0 0 0 3px #ffd36e;color:#fff;display:grid;place-items:center;align-content:center;gap:14px;padding:18px;text-align:center;font:21px/1.25 VT323,monospace;cursor:default}
+.subir{display:inline-block;margin-top:10px;text-decoration:none}
+.yalei{font:700 15px Silkscreen,sans-serif;color:#000;background:#ffd36e;padding:8px 14px;box-shadow:0 4px 0 #b8892e}
+.lk{color:var(--mute)}
+#carta:not([hidden]){cursor:url(arte/sprites/cursor_corazon.png) 16 16,pointer}
+.mbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#070a22e6,#05060ff2),url(arte/fondo_base.jpg) center/cover}
+.mbg i{position:absolute;width:3px;height:3px;background:#fff;box-shadow:0 0 6px #fff;animation:blink 2s steps(2) infinite}
+.mbg b{position:absolute;bottom:-40px;color:#ff4d7d;font-size:22px;opacity:.35;animation:sube linear infinite}
+@keyframes sube{to{transform:translateY(-115vh) rotate(25deg)}}
+.mission{position:relative;z-index:1}
+.mission .h{text-shadow:0 0 20px #ffd36e66}
+.reto{display:flex;gap:16px;align-items:center;border-color:var(--gold);box-shadow:0 0 24px #ffd36e33}
+.reto img{width:46px;flex:none;animation:latido 1.6s ease-in-out infinite}
+.mission .photos{grid-column:1/3;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;padding:14px 6px 6px}
+.mission #carta{contain:size;align-self:stretch;display:flex;flex-direction:column;font-size:19px;line-height:1.35;padding:16px 20px;grid-column:3;grid-row:2/4}
+.mission .reto.full{grid-column:1/3}
+#msgt{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.lockm{flex:1;display:grid;place-items:center;align-content:center;gap:12px;text-align:center}
+.lockm img{width:120px;animation:latido 1.3s ease-in-out infinite}
+.lockm .cnt{font:700 96px/1 Silkscreen,sans-serif;color:var(--gold);text-shadow:0 0 18px #ffd36e}
+.lockm small{color:var(--mute);font-size:18px}
+.letter{position:relative;box-shadow:0 0 30px #ff4d7d33;border-color:#ff8fb0}
+.letter::before,.letter::after{content:'❤';position:absolute;top:-14px;color:#ff4d7d;font-size:24px;background:#000;padding:0 6px}
+.letter::before{left:18px}.letter::after{right:18px}
+.fx{position:absolute;left:50%;top:50%;pointer-events:none;font-size:24px;z-index:5}
+.bum{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;pointer-events:none;z-index:6}
 @media(max-width:900px){
   body{overflow:auto}
   #lobby{position:static;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
   .scene{height:auto;width:100%;max-width:none}
   .pianowrap{grid-column:1}
   .menu,.shop{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mission .photos{grid-column:auto}
+  .mission #carta{contain:none;min-height:300px;grid-column:auto;grid-row:auto}
+  .mission .reto.full{grid-column:auto}
   .mission{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -177,7 +221,7 @@ button,[role=button],a,#title,#intro,.couple,.pair.on,#pose,#moneda,#estrella,#r
 
 <section id="title" class="scr" tabindex="0" aria-label="Empezar">
   <h1 class="h">MISIÓN DICIEMBRE</h1>
-  <p>Agente Babyuwu · Barranquilla</p>
+  <p>Agente Babyuwu ❤ alias el amor de mi vida</p>
   <p class="blink">Presiona cualquier tecla</p>
 </section>
 
@@ -217,12 +261,17 @@ button,[role=button],a,#title,#intro,.couple,.pair.on,#pose,#moneda,#estrella,#r
 <button id="mute" class="box" aria-label="Silenciar música" hidden>♪</button>
 <button id="fs" class="box" aria-label="Pantalla completa" hidden>⛶</button>
 <button id="salir" class="box" aria-label="Salir a la portada" hidden>⏻ SALIR</button>
+<!-- ATAJO TEMPORAL: quitar antes de entregar -->
+<button id="atajo" class="box" style="position:fixed;left:12px;bottom:12px;z-index:60;padding:8px 12px;background:#2a1f4a;color:#ffd36e;font:16px Silkscreen,sans-serif">★ VER FINAL DÍA 1</button>
 
 <script>
 {
 const Y = 2026, M = 11, KEY = 'babyuwu-v2';
 // shortcut: el bloqueo usa la fecha del PC; se cambia por cifrado con candado de tiempo antes de entregarlo
-const isOpen = d => Date.now() >= new Date(Y, M, d).getTime();
+const SUBIR = 'https://docs.google.com/forms/d/e/1FAIpQLSe3AKG0Z4HFQOUuthYATjNDj7hiy24m8uLi2yLsgJ_MXctOQA/viewform';   // link del Formulario de Google donde él sube lo de los retos (le llega a Rosa a su Drive)
+const OFF = 4;   // el día 1 abre el 5 de diciembre: un juego nuevo cada día desde ahí
+const openAt = d => new Date(Y, M, d + OFF);
+const isOpen = d => Date.now() >= openAt(d).getTime();
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -399,7 +448,7 @@ function lobby(fresh) {
     : `<span class="hstar off" style="left:${x}%;top:${y}%"></span>`).join('');
   const t = todayDay(), pending = [...Array(t)].map((_, i) => i + 1).filter(d => !S.done.includes(d));
   const T = $('#today');
-  if (!t) T.innerHTML = `<div class="h">Todavía no empieza</div><p>La primera misión se abre el 1 de diciembre.</p>`;
+  if (!t) T.innerHTML = `<div class="h">Todavía no empieza</div><p>La primera misión se abre el 5 de diciembre.</p>`;
   else if (pending.length) {
     const d = pending[0];
     T.innerHTML = `<div class="h">Misión del día ${d}</div><p>${pending.length > 1 ? `Tienes ${pending.length} misiones pendientes.` : 'Lista para jugar.'}</p><button class="play" id="playbtn">JUGAR</button>`;
@@ -425,7 +474,7 @@ $('#piano').addEventListener('click', e => {
   if (!isOpen(d)) { denied(); return locked(d); }
   note(d - 1); setTimeout(() => spike(d), 220);
 });
-const left = d => { const s = Math.max(0, (new Date(Y, M, d) - Date.now()) / 1000 | 0); return `${s / 86400 | 0} d ${pad(s % 86400 / 3600 | 0)}:${pad(s % 3600 / 60 | 0)}:${pad(s % 60)}`; };
+const left = d => { const s = Math.max(0, (openAt(d) - Date.now()) / 1000 | 0); return `${s / 86400 | 0} d ${pad(s % 86400 / 3600 | 0)}:${pad(s % 3600 / 60 | 0)}:${pad(s % 60)}`; };
 let cdI;
 function countdown(el, d, pre) {
   clearInterval(cdI);
@@ -567,8 +616,15 @@ const DAYS = {
       '* La Noche se enoja.\n* Empiezan a caer meteoros...'
     ],
     win: '* La Noche se rinde.\n* Una estrella vuelve a brillar sobre el Malecón.',
-    reto: 'Esta noche sal a mirar el cielo, mándame una foto y dime cuál estrella sería yo.',
-    msg: ''
+    reto: 'Busca una imagen del lugar donde te gustaría que viviéramos y súbela aquí.', subir: true,
+    fotos: ['fotos/dia01_1.jpg', 'fotos/dia01_2.jpg'],
+    // candados del final: foto 1 = 8 clics (∞ girado), foto 2 = 24 clics (teclas del piano), mensaje = 8 + 24 = 32 -> 3 + 2 = 5 teclas
+    lock: {fotos: [8, 24], msg: 5, pistas: [
+      '¿Cuánto vamos a durar juntos? Para siempre: ∞. Ese símbolo no se puede contar, pero si lo giras en ángulo recto se vuelve un número. Dale esa cantidad de clics.',
+      'Cuenta las teclas del piano del Malecón y dale esa cantidad de clics. Y si no quieres contarlas, acuérdate de mí: es el mismo día de mi cumpleaños.',
+      'Ahora júntanos a los dos: suma los clics de la primera foto con los de la segunda. Como ese número es muy grande y te cansarías los dedos, suma sus cifras hasta que te quede una sola. Esa es la cantidad de clics que debes darle a este mensaje.'
+    ]},
+    msg: 'Es de noche, y eso solo quiere decir que estoy un día más cerca de verte y de ser tuya. No sabes las ganas que tengo de abrazarte, de tenerte para mí siempre y de que llegue el día en el que no cuente el tiempo para que eso suceda.\n\nDicen que el enamoramiento dura unos meses, pero contigo descubrí que haría por ti cosas que por más nadie haría. Eres mi persona favorita; eres como la luz, porque me conmueves, me haces ilusionarme y sentirme viva. Espero y anhelo el día en el que juntos formemos una sola vida.\n\nEste es el primer día y espero que te haya gustado, porque lo que viene será mejor. Aún ni siquiera yo sé qué será, pero espero que te guste.\n\nCon amor, Rose ❤'
   }
 };
 const ITEMS = [
@@ -708,15 +764,71 @@ function victory() {
   talk($('#bd'), [B.D.win + `\n* Ganaste ${B.earned} créditos en total.`], () => mission(B.d));
 }
 function mission(d) {
-  const D = DAYS[d], first = !S.done.includes(d);
+  const D = DAYS[d], first = !S.done.includes(d), L = D.lock;
+  const msg = D.msg || 'Aquí va el mensaje que tu novia escribió para este día.';
+  const foto = i => D.fotos && D.fotos[i] ? `<img src="${D.fotos[i]}" alt="Foto ${i + 1} de los dos">` : `<div>Foto ${i + 1}</div>`;
+  let kh = () => {};
   music(D.mus.msg);
   screen(`<div class="mission">
     <div class="full"><div class="k2">Misión ${pad(d)} · ${D.tag}</div><div class="h">${D.title}</div></div>
-    <div class="reto box"><b>Tu reto de hoy</b><p>${D.reto}</p></div>
-    <div class="photos"><div class="pol"><div>Foto 1</div></div><div class="pol"><div>Foto 2</div></div></div>
-    <div class="letter box full"><span class="who">* Para ti:</span>${D.msg || 'Aquí va el mensaje que tu novia escribió para este día.'}</div>
-    <button class="play full" id="ok">${first ? '★ ENCENDER LA ESTRELLA' : 'VOLVER AL MALECÓN'}</button></div>`);
-  $('#ok').onclick = () => { if (first) { S.done.push(d); save(); fanfare(); } lobby(first ? d : 0); };
+    <div class="mbg">${[...Array(70)].map(() => `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${-Math.random() * 2}s"></i>`).join('')}${[...Array(12)].map(() => `<b style="left:${Math.random() * 100}%;animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 18}s">❤</b>`).join('')}</div>
+    <div class="reto box full"><img class="px" src="arte/sprites/estrella.png" alt=""><div><b>Tu reto de hoy</b><p>${D.reto}</p>${D.subir ? `<a class="yalei subir" ${SUBIR ? `href="${SUBIR}" target="_blank" rel="noopener"` : ''}>📤 SUBIR MI IMAGEN</a>` : ''}</div></div>
+    <div class="photos${L ? '' : ' full'}">${[0, 1].map(i => `<div class="pol" id="pol${i}">${L ? `<div class="lockc" role="button" tabindex="0" aria-label="Foto cerrada: tócala">${[...Array(14)].map(() => `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${-Math.random() * 1.6}s"></i>`).join('')}<span class="q cnt">?</span><small>toca para ver la pista</small><div class="pov" hidden><span>${L.pistas[i]}</span><button class="yalei">✓ YA LEÍ</button></div></div><p class="pista"><button class="verp">💡 pista</button></p>` : foto(i)}</div>`).join('')}</div>
+    <div class="letter box${L ? '' : ' full'}" id="carta"${L ? ' hidden' : ''}><span class="who">* Para ti:</span><div id="msgt">${L ? `<div class="lockm"><img class="px" src="arte/sprites/candado.png" alt="Candado"><b class="cnt" hidden>0</b><small>Este mensaje está cerrado</small><button class="verp">💡 pista</button></div><div class="pov" hidden><span>${L.pistas[2]}</span><button class="yalei">✓ YA LEÍ</button></div>` : msg}</div></div>
+    <button class="play full" id="ok"${L ? ' hidden' : ''}>${first ? '★ ENCENDER LA ESTRELLA' : 'VOLVER AL MALECÓN'}</button></div>`);
+  $('#ok').onclick = () => { removeEventListener('keydown', kh); if (first) { S.done.push(d); save(); fanfare(); } lobby(first ? d : 0); };
+  if (!L) return;
+  // chispas que salen del centro de 'host'
+  const burst = (host, n, chars) => { for (let i = 0; i < n; i++) { const e = document.createElement('span'); e.className = 'fx'; e.textContent = chars[i % chars.length]; host.appendChild(e); const a = Math.random() * 7, r = 80 + Math.random() * 160; e.animate([{transform: 'translate(-50%,-50%) scale(.4)', opacity: 1}, {transform: `translate(calc(-50% + ${Math.cos(a) * r}px), calc(-50% + ${Math.sin(a) * r}px)) scale(1.3) rotate(${a * 90}deg)`, opacity: 0}], {duration: 900 + Math.random() * 700, easing: 'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => e.remove(); } };
+  const M = $('.mission'); let busy = false;
+  // fuegos artificiales sobre toda la pantalla durante 'ms'
+  const fuegos = ms => {
+    const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40'; document.body.appendChild(c);
+    const x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, P = [], t0 = performance.now(), COL = ['#ff4d7d', '#ffd36e', '#7fd4ff', '#b58cff', '#3ee08f', '#ffffff']; let next = 0;
+    const boom = () => { const cx = W * (.12 + Math.random() * .76), cy = H * (.1 + Math.random() * .4), col = COL[Math.random() * COL.length | 0]; for (let i = 0; i < 70; i++) { const a = i / 70 * Math.PI * 2, v = 2 + Math.random() * 4; P.push({x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, col}); } tone(70 + Math.random() * 60, .3, 'triangle', .22); tone(1600 + Math.random() * 900, .08, 'square', .03, .03); };
+    const f = now => {
+      if (now > next && now - t0 < ms) { boom(); next = now + 180 + Math.random() * 320; }
+      x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
+      for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.x += p.vx; p.y += p.vy; p.vy += .05; p.vx *= .985; p.l -= .011; if (p.l <= 0) { P.splice(i, 1); continue; } x.globalAlpha = p.l; x.fillStyle = p.col; x.fillRect(p.x, p.y, 3, 3); }
+      x.globalAlpha = 1;
+      if (now - t0 < ms || P.length) requestAnimationFrame(f); else c.remove();
+    };
+    requestAnimationFrame(f);
+  };
+  // si se pasa: terremoto, todo se derrumba y luego se vuelve a armar
+  const derrumbe = () => {
+    busy = true;
+    [[392, 0], [370, .28], [349, .56], [330, .84]].forEach(([f, t], i) => tone(f, i < 3 ? .26 : .9, 'square', .12, t));   // "wah wah wah waaah" de error
+    tone(98, 1.2, 'triangle', .18, .84);
+    const parts = [...M.children].filter(e => !e.classList.contains('mbg'));
+    setTimeout(() => parts.forEach((e, i) => { const r = (Math.random() - .5) * 120, dx = (Math.random() - .5) * 300;
+      e.animate([{transform: 'none'}, {transform: `translate(${dx / 6}px,-20px) rotate(${r / 8}deg)`, offset: .2}, {transform: `translate(${dx}px,130vh) rotate(${r}deg)`}], {duration: 1100, delay: i * 90, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards'}); }), 150);
+    setTimeout(() => { parts.forEach((e, i) => { e.getAnimations().forEach(a => a.cancel()); e.animate([{transform: 'translateY(-110vh)'}, {transform: 'translateY(14px)', offset: .8}, {transform: 'none'}], {duration: 700, delay: i * 90, easing: 'ease-out'}); });
+      [0, 3, 7, 12].forEach((n, i) => note(n, .3 + i * .09)); setTimeout(() => busy = false, 700 + parts.length * 90); }, 2600);
+  };
+  const tick = host => { lastSfx = performance.now(); tone(1046, .07, 'square', .32); tone(2093, .05, 'square', .12); host.animate([{transform: 'scale(1)'}, {transform: 'scale(.96)'}, {transform: 'scale(1)'}], {duration: 140, composite: 'add'}); };
+  const win = host => { [0, 4, 7, 12, 16, 19, 24].forEach((n, i) => note(n + 12, i * .07)); tone(2637, .5, 'sine', .08, .5); burst(host, 30, ['❤', '✦', '★', '💖']); host.animate([{filter: 'brightness(5) saturate(0)', transform: 'scale(.2) rotate(-25deg)'}, {filter: 'brightness(2)', transform: 'scale(1.18) rotate(6deg)'}, {filter: 'brightness(1)', transform: 'scale(1) rotate(0)'}], {duration: 1000, easing: 'ease-out', composite: 'add'}); };
+  // se pasó: sin explosión, solo se cae todo con una musiquita de error
+  const bomba = () => derrumbe();
+  // cuenta los toques: si llega justo al número y se detiene, se abre; si se pasa, bomba y empieza de cero
+  const lock = (target, host, open) => { let n = 0, t; const cnt = v => { const c = host.querySelector('.cnt'); if (c) { c.textContent = v; c.animate([{transform: 'scale(1.5)'}, {transform: 'scale(1)'}], {duration: 200}); } };
+    return () => { if (busy) return; n++; clearTimeout(t); if (n > target) { n = 0; cnt(host.querySelector('.lockc') ? '?' : '0'); return bomba(host); } cnt(n); tick(host); t = setTimeout(() => { if (n === target) return open(); n = 0; cnt(host.querySelector('.lockc') ? '?' : '0'); tone(220, .2, 'triangle', .14); tone(165, .3, 'triangle', .12, .15); host.animate([{transform: 'rotate(0)'}, {transform: 'rotate(-3deg)'}, {transform: 'rotate(3deg)'}, {transform: 'rotate(0)'}], {duration: 400, composite: 'add'}); }, 1600); }; };   // se quedó corto: "uy", vuelve a contar desde cero
+  // pista escondida: se abre con el botón (o tocando la foto la primera vez); los toques cuentan solo después de "YA LEÍ"
+  const pistaUI = (host, small, onArm) => { const pov = host.querySelector('.pov'), st = {armed: false};
+    const abrir = () => { pov.hidden = false; tone(660, .08, 'triangle', .1); };
+    host.querySelector('.verp').onclick = e => { e.stopPropagation(); abrir(); };
+    pov.querySelector('.yalei').onclick = e => { e.stopPropagation(); pov.hidden = true; st.armed = true; if (small) small.textContent = 'cuenta tus clics'; if (onArm) onArm(); };
+    st.abrir = abrir; st.open = () => !pov.hidden; return st; };
+  const carta = $('#carta'); let abiertas = 0;
+  // el mensaje aparece solo cuando las dos fotos ya están abiertas
+  const otraFoto = () => { if (++abiertas < 2) return; setTimeout(() => { carta.hidden = false; carta.animate([{transform: 'translateY(60px) scale(.9)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 700, easing: 'cubic-bezier(.3,1.4,.5,1)'}); [7, 12, 16].forEach((n, i) => note(n, i * .1)); carta.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 1100); };
+  [0, 1].forEach(i => { const pol = $('#pol' + i), c = pol.querySelector('.lockc'), P = pistaUI(pol, c.querySelector('small')), go = lock(L.fotos[i], pol, () => { pol.innerHTML = foto(i); win(pol); otraFoto(); });
+    const toca = () => { if (P.open()) return; if (!P.armed) return P.abrir(); go(); };
+    c.onclick = toca; c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toca(); } }; });
+  const PM = pistaUI(carta, carta.querySelector('.lockm small'), () => { carta.querySelector('.lockm img').hidden = true; carta.querySelector('.lockm .verp').hidden = true; carta.querySelector('.lockm .cnt').hidden = false; carta.querySelector('.lockm small').textContent = 'dale clics al mensaje'; });
+  const goMsg = lock(L.msg, carta, () => { carta.onclick = null; $('#msgt').textContent = ''; type($('#msgt'), msg); win(carta); fuegos(6000); setTimeout(() => { $('#ok').hidden = false; }, 1200); });
+  // el mensaje también se abre con clics (sobre el recuadro del mensaje, no sobre sus botones)
+  carta.onclick = e => { if (carta.hidden || !PM.armed || PM.open() || e.target.closest('button')) return; goMsg(); };
 }
 
 /* ---------- 6. minijuegos ---------- */
@@ -1164,6 +1276,7 @@ $('#couple').onclick = () => {
 $('#estrella').onclick = e => { sfxEstrella(); e.currentTarget.querySelector('img').animate([{transform: 'scale(1) rotate(0)', filter: 'drop-shadow(0 0 0 #ffd36e)'}, {transform: 'scale(1.5) rotate(180deg)', filter: 'drop-shadow(0 0 12px #ffd36e)'}, {transform: 'scale(1) rotate(360deg)', filter: 'drop-shadow(0 0 0 #ffd36e)'}], {duration: 600, easing: 'ease-out'}); };
 $('#rango').onclick = e => { sfxRango(); e.currentTarget.querySelector('img').animate([{transform: 'scale(1)'}, {transform: 'scale(1.35) rotate(-10deg)'}, {transform: 'scale(1.35) rotate(10deg)'}, {transform: 'scale(1.35) rotate(-6deg)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); };
 ['#estrella', '#rango'].forEach(q => $(q).onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } });
+$('#atajo').onclick = e => { e.stopPropagation(); mission(1); };   // ATAJO TEMPORAL: quitar antes de entregar
 $('#moneda').onclick = e => { sfxMoneda(); const i = e.currentTarget.querySelector('img'); i.animate([{transform: 'translateY(0) rotateY(0)'}, {transform: 'translateY(-14px) rotateY(180deg)'}, {transform: 'translateY(0) rotateY(360deg)'}], {duration: 450, easing: 'ease-out'}); };
 $('#moneda').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } };
 let pose = 0;

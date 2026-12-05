@@ -33,13 +33,20 @@ Respaldo en GitHub (PRIVADO): https://github.com/rosafdahc/mision-diciembre. Se 
   - SOLO BABYUWU: se acaba directo, sin final.
   - LOS DOS: Rosa usa W A S D y él las flechas. Al final se besan y bailan "Burbujas de amor" desde "Y hacer burbujas de amor", más fuerte.
 
+## Retos que él sube
+Botón "📤 SUBIR MI IMAGEN" (días con `subir: true`) abre el Formulario de Google "Retos de Misión Diciembre ❤" de Rosa (constante `SUBIR` en index.html). Lo que suba queda en su Google Drive, carpeta del formulario. Editar el formulario: forms.google.com.
+
+## Calendario
+El día 1 abre el 5 de diciembre y cada día se abre uno nuevo, hasta el día 24 el 28 de diciembre (`OFF = 4` en index.html). Plan: hacer un juego diario.
+
 ## Qué falta
 1. Aprobar el reto del día 1: "Esta noche sal a mirar el cielo, mándame una foto y dime cuál estrella sería yo."
 2. Rosa manda su mensaje y fotos del día 1.
 3. Días 2 a 24, uno por uno, con picardía.
 4. Antes de subir a GitHub:
    - cifrar fotos y mensajes con tlock/drand para que no se vean antes de tiempo;
-   - quitar el gancho `__dbg`.
+   - quitar el gancho `__dbg`;
+   - quitar el botón temporal `#atajo` ("★ VER FINAL DÍA 1"), marcado con "ATAJO TEMPORAL".
    - Solo subir cuando Rosa lo diga.
 
 ## Archivos
