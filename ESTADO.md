@@ -13,7 +13,9 @@ Juego calendario de adviento para Jorge ("BABYUWU <3"), hecho por Rosa. Un solo 
    **"sigamos con el calendario de babyuwu, lee C:\Users\rosaf\calendario_babyuwu\ESTADO.md"**
 
 Copia privada en línea: https://claude.ai/artifact/SeVw6Q7GVWGrviNAvYQJJh
-Respaldo en GitHub (PRIVADO): https://github.com/rosafdahc/mision-diciembre. Se actualiza con commit y push al final de cada sesión. No hacerlo público hasta cifrar mensajes y fotos y hasta que Rosa lo diga.
+GitHub (PÚBLICO desde el 2026-12-05, Rosa lo pidió): https://github.com/rosafdahc/mision-diciembre
+Link para Jorge (GitHub Pages): https://rosafdahc.github.io/mision-diciembre/ — cada push a main lo actualiza en 1-2 min.
+Las fotos (fotos/) ya se suben. Solo se pueden abrir los días que ya existen en DAYS (función `listo`); los demás suenan a error.
 
 ## Qué ya está hecho
 - **Portada:** playa de Puerto Colombia con "Brooklyn in the Summer", que arranca en el segundo 73,6 de su archivo, justo antes de "You feel like Brooklyn in the summer". Cualquier tecla entra al juego y apaga la canción. El botón ♪ está desde la portada.
