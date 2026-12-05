@@ -261,8 +261,6 @@ button,[role=button],a,#title,#intro,.couple,.pair.on,#pose,#moneda,#estrella,#r
 <button id="mute" class="box" aria-label="Silenciar música" hidden>♪</button>
 <button id="fs" class="box" aria-label="Pantalla completa" hidden>⛶</button>
 <button id="salir" class="box" aria-label="Salir a la portada" hidden>⏻ SALIR</button>
-<!-- ATAJO TEMPORAL: quitar antes de entregar -->
-<button id="atajo" class="box" style="position:fixed;left:12px;bottom:12px;z-index:60;padding:8px 12px;background:#2a1f4a;color:#ffd36e;font:16px Silkscreen,sans-serif">★ VER FINAL DÍA 1</button>
 
 <script>
 {
@@ -1173,8 +1171,6 @@ const GAMES = {
   }
 };
 
-// solo en el servidor de prueba local: atajos para revisar sin jugar todo
-if (location.hostname === '127.0.0.1') window.__dbg = {win: () => finish({win: true, cred: 20}, 20), lose: () => finish({win: false, cred: 3}, 3)};
 /* tocar a la pareja: se levantan, suben con propulsión al corazón de estrellas y se quedan allá mientras suena Legendary Lovers.
    Se besan justo cuando la canción dice "legendary lovers"; si él los toca, bajan a la banca. */
 const KISS_AT = [48.38, 56.06, 109.34, 116.8, 142.81, 172.24, 179.42, 202.81, 210.17];  // segundos donde se canta "legendary lovers"
@@ -1276,7 +1272,6 @@ $('#couple').onclick = () => {
 $('#estrella').onclick = e => { sfxEstrella(); e.currentTarget.querySelector('img').animate([{transform: 'scale(1) rotate(0)', filter: 'drop-shadow(0 0 0 #ffd36e)'}, {transform: 'scale(1.5) rotate(180deg)', filter: 'drop-shadow(0 0 12px #ffd36e)'}, {transform: 'scale(1) rotate(360deg)', filter: 'drop-shadow(0 0 0 #ffd36e)'}], {duration: 600, easing: 'ease-out'}); };
 $('#rango').onclick = e => { sfxRango(); e.currentTarget.querySelector('img').animate([{transform: 'scale(1)'}, {transform: 'scale(1.35) rotate(-10deg)'}, {transform: 'scale(1.35) rotate(10deg)'}, {transform: 'scale(1.35) rotate(-6deg)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); };
 ['#estrella', '#rango'].forEach(q => $(q).onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } });
-$('#atajo').onclick = e => { e.stopPropagation(); mission(1); };   // ATAJO TEMPORAL: quitar antes de entregar
 $('#moneda').onclick = e => { sfxMoneda(); const i = e.currentTarget.querySelector('img'); i.animate([{transform: 'translateY(0) rotateY(0)'}, {transform: 'translateY(-14px) rotateY(180deg)'}, {transform: 'translateY(0) rotateY(360deg)'}], {duration: 450, easing: 'ease-out'}); };
 $('#moneda').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } };
 let pose = 0;

@@ -45,8 +45,6 @@ El día 1 abre el 5 de diciembre y cada día se abre uno nuevo, hasta el día 24
 3. Días 2 a 24, uno por uno, con picardía.
 4. Antes de subir a GitHub:
    - cifrar fotos y mensajes con tlock/drand para que no se vean antes de tiempo;
-   - quitar el gancho `__dbg`;
-   - quitar el botón temporal `#atajo` ("★ VER FINAL DÍA 1"), marcado con "ATAJO TEMPORAL".
    - Solo subir cuando Rosa lo diga.
 
 ## Archivos
