@@ -1,0 +1,94 @@
+PROMPTS PARA CHATGPT — Misión Diciembre (Babyuwu)
+Haz TODO en un solo chat. Pega primero el bloque ESTILO, luego cada prompt uno por uno.
+Guarda cada imagen en C:\Users\rosaf\calendario_babyuwu\arte\ con el nombre indicado.
+
+=== ESTILO (pegar primero) ===
+Vamos a hacer el arte de un videojuego de regalo. Todas las imágenes de este chat deben tener EXACTAMENTE el mismo estilo:
+pixel art que mezcla Undertale (sprites simples, contorno negro, expresiones graciosas, peleas sobre fondo negro) y Minecraft (mundo hecho de bloques con texturas de 16x16).
+Paleta limitada de unos 24 colores: azul noche, morado, dorado de estrellas, rojo #ff4655 (como Valorant), azul eléctrico, verdes de palmera, piel cálida.
+Sin texto dentro de las imágenes salvo que lo pida. Confirma que entendiste y espera mis pedidos.
+
+=== A. PERSONAJES ===
+01_nosotros.png
+Haz a una pareja joven como sprites chibi de pixel art, 48x48, cuerpo completo, de frente, lado a lado, fondo transparente.
+Él: latino, piel trigueña clara, cara redonda y mejillas llenas, contextura gruesa, pelo castaño oscuro corto y ondulado/rizado arriba, gafas grandes de montura metálica plateada tipo aviador, bigote muy fino, sonrisa amplia, camiseta negra o verde oliva oscuro, jean.
+Ella: latina, piel clara cálida, cara redonda, ojos cafés grandes, pelo largo castaño liso con flequillo, a veces gafas de montura carey, blusa blanca de tiras con florecitas.
+
+02_el_poses.png
+Hoja de sprites del chico: 4 poses en fila sobre fondo transparente: quieto, celebrando con los brazos arriba, apuntando como en un shooter táctico, y en guardia de pelea de UFC.
+
+03_ella_poses.png
+Hoja de sprites de la chica con el mismo estilo: quieta, saludando, lanzando un corazón, y con camiseta del Junior de Barranquilla (rayas rojas y blancas).
+
+04_nosotros_de_espaldas.png
+Los dos sentados de espaldas en una baranda mirando el río, pequeños, con un corazón rojo flotando encima. Fondo transparente.
+
+=== B. ESCENARIOS (formato horizontal 16:10) ===
+05_malecon_lluvia.png
+El Gran Malecón de Barranquilla de noche lloviendo: una gran rueda de la fortuna con luces LED en el aro exterior rojo y azul y rayos interiores que alternan rojo y azul formando un patrón de triángulos, junto a una avenida con postes de luz blanca altos, la Ventana al Mundo (torre de colores) al fondo, palmeras de bloques, faroles cálidos, el río Magdalena abajo con reflejos, cielo nublado con pocas estrellas. Sin personas.
+
+06_malecon_despejado.png
+La misma escena exacta pero sin lluvia: cielo despejado lleno de estrellas y 24 estrellas doradas grandes formando un corazón en el centro.
+
+07_estadio.png
+Estadio Metropolitano de Barranquilla de noche, visto desde la cancha: luces encendidas, tribunas rojas y blancas, portería al frente.
+
+08_carnaval.png
+Calle de Barranquilla en Carnaval: marimondas, congos, serpentinas y maicena en el aire, casas de colores de bloques.
+
+09_playa.png
+Playa de Puerto Colombia al atardecer con el muelle, olas de bloques, palmeras y arena.
+
+10_espacio.png
+Espacio exterior con estrellas y nebulosa morada; abajo se ve Barranquilla de noche con sus luces y el río; una pequeña nave pixelada.
+
+11_octagono.png
+Octágono de artes marciales mixtas visto de frente, reflectores, público de bloques en la oscuridad.
+
+12_mapa_quilla.png
+Mapa táctico visto desde arriba estilo shooter: "Sitio A" en el Malecón, "Sitio B" en el estadio, "Mid" en la Ventana al Mundo, río a un lado. Aquí sí puede llevar las etiquetas A, B y MID.
+
+13_taller_electronica.png
+Escritorio de ingeniero electrónico caótico y gracioso: protoboard, cables, un capacitor echando humo, multímetro, calculadora graficadora negra con borde azul mostrando "Error", café. El chico del personaje (gafas metálicas, camiseta) mirando la calculadora con cara de concentración y frustración.
+
+=== C. RIVALES (enemigo de pelea estilo Undertale, 48x48, fondo transparente, gracioso, no aterrador) ===
+14_rivales_1.png
+Hoja con 6 enemigos en una cuadrícula: La Noche (nube de lluvia con cara enojada), El Duelista (agente táctico con visor rojo), El Portero (portero con guantes enormes), El Montuno (piano con ojos y sombrero), El Campeón (peleador de UFC con cinturón), El Olvido (fantasmita con signos de pregunta).
+
+15_rivales_2.png
+Hoja con 6 enemigos: La Duda (signo de interrogación con piernas), La Marimonda (personaje de Carnaval con máscara de trompa), El Agujero Negro (remolino con ojos), El Enemigo (soldado con escudo), La Tormenta (nube con rayos), El Caos (piezas de rompecabezas enojadas).
+
+16_rivales_3.png
+Hoja con 6 enemigos: La Ola (ola con cara), Joselito (muñeco de Carnaval dormido), El Silencio (audífonos tristes), El Clásico (balón con ceño fruncido), El Satélite (satélite con antenas), El Retador (peleador con guantes rojos).
+
+17_rivales_4.png
+Hoja con 6 enemigos: La Frase Perdida (globo de diálogo vacío), El Capacitor (capacitor echando humo y muy dramático), El Desamor (corazón roto con disco de salsa), El Equipo Enemigo (5 soldaditos), La Final (copa con dientes), La Lluvia (nube gigante, jefe final).
+
+=== D. INTERFAZ ===
+18_spike.png
+Una bomba futurista estilo shooter táctico en pixel art, 48x48, con luz roja, fondo transparente. Y la misma bomba desactivada con luz verde al lado.
+
+19_iconos.png
+Hoja de iconos 16x16: estrella dorada, corazón rojo, moneda de créditos, candado, cinturón de campeón, balón de fútbol, nota musical, rayo, gota de lluvia, trofeo.
+
+20_rangos.png
+9 insignias de rango en fila, de menor a mayor: Hierro, Bronce, Plata, Oro, Platino, Diamante, Ascendente, Inmortal y una última especial "Leyenda de Quilla" con rueda de la fortuna y estrella.
+
+24_objetos_juegos_1.png
+Hoja de objetos de pixel art 32x32 en cuadrícula, fondo transparente: estrella fugaz, meteorito, nube de humo gris (smoke), asteroide, nave espacial pequeña, satélite, diamante, defensa de fútbol rojiblanco, barrera de 4 jugadores, guante de boxeo rojo, guante de portero, tabla de surf, castillo de arena, ola pequeña.
+
+25_objetos_juegos_2.png
+Hoja de objetos de pixel art 32x32, fondo transparente: LED rojo, resistencia con bandas de colores, capacitor, diodo, multímetro, soldador, nube de maicena, serpentina de colores, tambor de cumbia, maracas, sombrero vueltiao, arepa de huevo, raspao, disco de vinilo.
+
+26_tienda.png
+Pantalla de tienda estilo shooter táctico en pixel art: 6 casillas con objetos para comprar y su precio en créditos: corazón extra (vida), reloj (más tiempo), lupa (pista), escudo, café (velocidad), estrella dorada (doble puntos).
+
+=== E. MAQUETAS DE PANTALLA (inspiración, formato vertical de celular 9:16) ===
+21_maqueta_lobby.png
+Pantalla de celular del juego: arriba ficha del jugador "BABYUWU" con rango, en medio la escena del Malecón lloviendo con la rueda de la fortuna, abajo un piano de 24 teclas numeradas donde algunas tienen candado.
+
+22_maqueta_pelea.png
+Pantalla de pelea estilo Undertale en celular: fondo negro, un enemigo arriba, caja de diálogo blanca que dice "* La Noche bloquea el camino.", y 4 botones abajo: DISPARAR, BAILAR, COMPRAR, ABRAZAR.
+
+23_maqueta_mision.png
+Pantalla de recompensa: tarjeta de misión cumplida estilo shooter táctico, dos fotos tipo polaroid y una caja de diálogo con un mensaje de amor.
