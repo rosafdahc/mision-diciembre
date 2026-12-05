@@ -452,7 +452,7 @@ function lobby(fresh) {
   if (!t) T.innerHTML = `<div class="h">Todavía no empieza</div><p>La primera misión se abre el 5 de diciembre.</p>`;
   else if (pending.length) {
     const d = pending[0];
-    T.innerHTML = `<div class="h">Misión del día ${d}</div><p>${pending.length > 1 ? `Tienes ${pending.length} misiones pendientes.` : 'Lista para jugar.'}</p><button class="play" id="playbtn">JUGAR</button>`;
+    T.innerHTML = `<div class="h">Misión del día ${d}</div><p>${pending.length > 1 ? `Tienes ${pending.length} misiones pendientes.` : 'Listo para jugar.'}</p><button class="play" id="playbtn">JUGAR</button>`;
     $('#playbtn').onclick = () => { sfxVerde(); spike(d); };
   } else {
     T.innerHTML = `<div class="h">Misiones al día</div><p id="next"></p>`;
