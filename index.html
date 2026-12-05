@@ -313,6 +313,8 @@ const sfxEstrella = () => { lastSfx = performance.now(); [1568, 2093, 2637, 3136
 const sfxRango = () => { lastSfx = performance.now(); tone(196, .25, 'square', .1); tone(587, .5, 'triangle', .13); tone(1175, .35, 'sine', .07, .02); tone(587, .4, 'triangle', .05, .16); };
 // pasar mensaje: dos notas cortas que suben, como en los diálogos de Undertale
 const sfxPasar = () => { lastSfx = performance.now(); tone(784, .05, 'square', .09); tone(1175, .09, 'square', .09, .05); };
+// error: "wah wah wah waaah"
+const sfxError = () => { lastSfx = performance.now(); [[392, 0], [370, .22], [349, .44], [330, .66]].forEach(([f, t], i) => tone(f, i < 3 ? .2 : .7, 'square', .12, t)); tone(98, 1, 'triangle', .18, .66); };
 const sfxRojo = () => { lastSfx = performance.now(); [440, 330, 220].forEach((f, i) => tone(f, .18, 'sawtooth', .14, i * .09)); tone(110, .4, 'triangle', .35, .27); };
 // todo botón suena al tocarlo (si ya tiene su propio sonido, no se repite)
 addEventListener('click', e => { if (e.target.closest('button,[role=button],.k')) setTimeout(select); }, true);
@@ -434,6 +436,7 @@ const HEART = [...Array(24)].map((_, k) => {
   return [65 + 16 * Math.sin(t) ** 3 * 1.15, 21 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * .95];
 });
 const WHITE = {0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6}, BLACK = {1: 0, 3: 1, 6: 3, 8: 4, 10: 5};
+const listo = d => isOpen(d) && !!DAYS[d];   // los días que todavía no hicimos no se pueden abrir
 const todayDay = () => { for (let d = 24; d >= 1; d--) if (isOpen(d)) return d; return 0; };
 function lobby(fresh) {
   show('lobby'); music('its_raining_somewhere_else');
@@ -444,7 +447,7 @@ function lobby(fresh) {
   $('#stars').innerHTML = HEART.map(([x, y], i) => S.done.includes(i + 1)
     ? `<img class="px hstar on${i + 1 === fresh ? ' new' : ''}" src="arte/sprites/estrella.png" style="left:${x}%;top:${y}%" alt="">`
     : `<span class="hstar off" style="left:${x}%;top:${y}%"></span>`).join('');
-  const t = todayDay(), pending = [...Array(t)].map((_, i) => i + 1).filter(d => !S.done.includes(d));
+  const t = todayDay(), pending = [...Array(t)].map((_, i) => i + 1).filter(d => listo(d) && !S.done.includes(d));
   const T = $('#today');
   if (!t) T.innerHTML = `<div class="h">Todavía no empieza</div><p>La primera misión se abre el 5 de diciembre.</p>`;
   else if (pending.length) {
@@ -459,7 +462,7 @@ function lobby(fresh) {
   $('#piano').innerHTML = [...Array(24)].map((_, i) => {
     const d = i + 1, o = Math.floor(i / 12), s = i % 12, w = s in WHITE;
     const left = w ? (o * 7 + WHITE[s]) * 100 / 14 : (o * 7 + BLACK[s] + 1) * 100 / 14 - 100 / 14 * .31;
-    const st = S.done.includes(d) ? 'done' : isOpen(d) ? 'open' + (d === pending[0] ? ' today' : '') : 'lock';
+    const st = S.done.includes(d) ? 'done' : listo(d) ? 'open' + (d === pending[0] ? ' today' : '') : 'lock';
     const ic = st === 'done' ? '<img class="px" src="arte/sprites/estrella.png" alt="">' : st === 'lock' ? '<img class="px" src="arte/sprites/candado.png" alt="">' : '';
     return `<button class="k ${w ? 'w' : 'b'} ${st}" style="left:${left}%" data-d="${d}" aria-label="Día ${d}${st === 'lock' ? ', bloqueado' : ''}">${ic}${d}</button>`;
   }).join('');
@@ -469,7 +472,8 @@ $('#piano').addEventListener('click', e => {
   lastSfx = performance.now();   // la tecla ya suena con su nota: sin el "blip" encima
   k.animate([{transform: 'translateY(0)'}, {transform: 'translateY(6px)'}, {transform: 'translateY(0)'}], {duration: 180});   // se hunde como una tecla de verdad
   const d = +k.dataset.d;
-  if (!isOpen(d)) { denied(); return locked(d); }
+  if (!isOpen(d)) { sfxError(); return locked(d); }
+  if (!DAYS[d]) { sfxError(); return noListo(d); }
   note(d - 1); setTimeout(() => spike(d), 220);
 });
 const left = d => { const s = Math.max(0, (openAt(d) - Date.now()) / 1000 | 0); return `${s / 86400 | 0} d ${pad(s % 86400 / 3600 | 0)}:${pad(s % 3600 / 60 | 0)}:${pad(s % 60)}`; };
@@ -480,6 +484,12 @@ function countdown(el, d, pre) {
   tick(); cdI = setInterval(tick, 1000);
 }
 let toastT, toastI;
+// ya pasó la fecha pero el día todavía no existe
+function noListo(d) {
+  const t = $('#toast'); clearTimeout(toastT); clearInterval(toastI);
+  t.innerHTML = `<b>Día ${d} bloqueado</b><span>Todavía no está listo</span>`; t.hidden = false;
+  toastT = setTimeout(() => t.hidden = true, 3500);
+}
 function locked(d) {
   const t = $('#toast'); clearTimeout(toastT); clearInterval(toastI);
   t.innerHTML = `<b>Día ${d} bloqueado</b><span></span>`;
